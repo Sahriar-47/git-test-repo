@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Input Form</title>
+    <style>
+        :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;line-height:1.4}
+        body{max-width:900px;margin:3rem auto;padding:1rem}
+        form{display:grid;gap:0.75rem}
+        .row{display:flex;gap:0.75rem;flex-wrap:wrap}
+        label{display:block;font-weight:600;font-size:0.95rem}
+        input,select,textarea,button{padding:0.5rem;border:1px solid #cfcfcf;border-radius:6px;font:inherit}
+        textarea{min-height:90px;resize:vertical}
+        .controls{display:flex;gap:0.5rem}
+        .help{font-size:0.85rem;color:#555;margin-top:0.25rem}
+        .error{color:#b00020;font-size:0.85rem}
+        @media(min-width:640px){.col2{flex:1}}
+    </style>
+</head>
+<body>
+    <h1>Sample Input Form</h1>
+
+    <form id="userForm" action="#" method="post" novalidate>
+        <div class="row">
+            <div class="col2">
+                <label for="firstName">First name</label>
+                <input id="firstName" name="firstName" type="text" placeholder="Jane" required autocomplete="given-name" />
+            </div>
+
+            <div class="col2">
+                <label for="lastName">Last name</label>
+                <input id="lastName" name="lastName" type="text" placeholder="Doe" required autocomplete="family-name" />
+            </div>
+        </div>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+
+        <div class="row">
+            <div class="col2">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" minlength="8" required aria-describedby="pwdHelp" />
+                <div id="pwdHelp" class="help">Minimum 8 characters.</div>
+            </div>
+
+            <div class="col2">
+                <label for="age">Age</label>
+                <input id="age" name="age" type="number" min="0" max="120" inputmode="numeric" />
+            </div>
+        </div>
+
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" placeholder="+1 555 555 5555" pattern="^\+?[0-9\s\-()]{7,25}$" />
+
+        <label for="dob">Date of birth</label>
+        <input id="dob" name="dob" type="date" />
+
+        <label for="role">Role</label>
+        <select id="role" name="role">
+            <option value="">Choose a role</option>
+            <option>Developer</option>
+            <option>Designer</option>
+            <option>Product</option>
+            <option>Other</option>
+        </select>
+
+        <fieldset>
+            <legend>Preferences</legend>
+            <label><input type="checkbox" name="subscribe" /> Subscribe to newsletter</label>
+            <label><input type="checkbox" name="terms" required /> Accept terms and conditions</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Contact method</legend>
+            <label><input type="radio" name="contact" value="email" checked /> Email</label>
+            <label><input type="radio" name="contact" value="phone" /> Phone</label>
+        </fieldset>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Your message..."></textarea>
+
+        <label for="avatar">Avatar (optional)</label>
+        <input id="avatar" name="avatar" type="file" accept="image/*" />
+
+        <div class="controls">
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+        </div>
+
+        <div id="formFeedback" role="status" aria-live="polite"></div>
+    </form>
+
+    <script>
+        // Minimal client-side validation + feedback
+        const form = document.getElementById('userForm');
+        const feedback = document.getElementById('formFeedback');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            feedback.textContent = '';
+            if (!form.checkValidity()) {
+                // show browser validation messages and a short summary
+                form.reportValidity();
+                feedback.textContent = 'Please fix the highlighted fields.';
+                feedback.className = 'error';
+                return;
+            }
+            // gather form data (example)
+            const data = new FormData(form);
+            // convert to object for demonstration
+            const obj = Object.fromEntries(data.entries());
+            feedback.className = '';
+            feedback.textContent = 'Form ready to submit: ' + JSON.stringify(obj);
+            // send via fetch(...) if desired
+        });
+
+        form.addEventListener('reset', () => {
+            feedback.textContent = '';
+            feedback.className = '';
+        });
+    </script>
+</body>
+</html>
